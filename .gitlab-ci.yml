@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# SPDX-FileCopyrightText: None
+
+include:
+  - project: sysadmin/ci-utilities
+    file:
+      - /gitlab-templates/reuse-lint.yml
+      - /gitlab-templates/blocks/workflow.yml
+
+stages:
+  - validate
+  - build
+
+install-and-pytest:
+  stage: build
+  tags:
+    - VM
+    - amd64
+  image: s3.kde.org/ci-vm-images/kde-linux-builder
+  before_script:
+    - sudo pacman --sync --refresh --refresh --noconfirm --sysupgrade uv python-yaml python-gobject
+  script:
+    - uv venv --system-site-packages && uv pip install .
+    - uv run --extra testing pytest --junitxml=pytest.xml
+  artifacts:
+    when: always
+    paths:
+      - pytest.xml
+    reports:
+      junit: pytest.xml 
+  
