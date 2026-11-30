@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: none
+# SPDX-License-Identifier: CC0-1.0
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "flatpak-installer"
+description = "Installs and maintains a Flatpak installation based on a YAML config."
+readme = "README.md"
+license-files = ["LICENSES/*.txt"]
+version = "1.0.0"
+requires-python = ">= 3.14"
+dependencies = [
+    "pyyaml >= 6.0.3",
+    "pygobject >= 3.54.0",
+]
+
+[project.optional-dependencies]
+testing = [
+    "pytest >= 9.1",
+]
+
+[project.scripts]
+install-flatpaks-from-spec = "flatpak_installer.main_cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
