@@ -19,7 +19,7 @@ When run against a system with existing Flatpak installations (e.g. as a boot-ti
 
 ## Usage
 
-Clone this repo and install the package using `uv pip install` into your preferred environment. (KDE Linux installs it into the system environment at build time, but virtual environments will also work.)
+Clone this repo and install the package using `pip install` into your preferred environment. (KDE Linux installs it into the system environment at build time, but virtual environments will also work.)
 
 Then execute:
 
