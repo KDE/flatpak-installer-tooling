@@ -18,10 +18,10 @@ install-and-pytest:
     - amd64
   image: s3.kde.org/ci-vm-images/kde-linux-builder
   before_script:
-    - sudo pacman --sync --refresh --refresh --noconfirm --sysupgrade uv python-yaml python-gobject
+    - sudo pacman --sync --refresh --refresh --noconfirm --sysupgrade python-yaml python-gobject
   script:
-    - uv venv --system-site-packages && uv pip install .
-    - uv run --extra testing pytest --junitxml=pytest.xml
+    - python -m venv --system-site-packages venv && venv/bin/python -m pip install .[testing]
+    - venv/bin/python -m pytest --junitxml=pytest.xml
   artifacts:
     when: always
     paths:

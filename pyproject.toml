@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: CC0-1.0
 
 [build-system]
-requires = ["uv_build>=0.13.0,<0.14"]
-build-backend = "uv_build"
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "flatpak-installer"
